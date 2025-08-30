@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Random Color Boxes</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 0; padding: 24px; background: #f5f5f7; }
+    h1 { margin: 0 0 12px; font-size: 20px; }
+    .actions { margin-bottom: 16px; }
+    button { padding: 8px 12px; border: 0; border-radius: 8px; cursor: pointer; }
+    .container {
+      display: grid;
+      grid-template-columns: repeat(6, 80px);
+      gap: 12px;
+      align-items: center;
+      justify-content: start;
+    }
+    .box {
+      width: 80px; height: 80px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,.08);
+      display: grid; place-items: center;
+      color: #111; font-weight: 600; mix-blend-mode: difference; /* makes label readable on bright colors */
+    }
+    @media (max-width: 560px) {
+      .container { grid-template-columns: repeat(3, 1fr); }
+      .box { width: 100%; height: 72px; }
+    }
+    #recolor {
+      background: #007bff;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+  <h1>Colorize</h1>
+  <div class="actions">
+    <button id="recolor">Recolor</button>
+  </div>
+
+  <div class="container">
+    <!-- Add/remove children as you like -->
+    <div class="box">1</div>
+    <div class="box">2</div>
+    <div class="box">3</div>
+    <div class="box">4</div>
+    <div class="box">5</div>
+    <div class="box">6</div>
+    <div class="box">7</div>
+    <div class="box">8</div>
+    <div class="box">9</div>
+    <div class="box">10</div>
+    <div class="box">11</div>
+    <div class="box">12</div>
+  </div>
+
+  <script>
+    function getrandomcolor() {
+      let val1 = Math.ceil(0 + Math.random() * 255);
+      let val2 = Math.ceil(0 + Math.random() * 255);
+      let val3 = Math.ceil(0 + Math.random() * 255);
+      return `rgb(${val1}, ${val2}, ${val3})`;
+    }
+
+    function colorizeChildren() {
+      Array.from(document.querySelector(".container").children).forEach(child => {
+        child.style.backgroundColor = getrandomcolor();
+      });
+    }
+
+    // Color on initial load
+    colorizeChildren();
+
+    // Optional: recolor on button click
+    document.getElementById("recolor").addEventListener("click", colorizeChildren);
+  </script>
+</body>
+</html>
